@@ -214,6 +214,7 @@ public:
 	///
 	/// \param src Another vector object of the same type and size, whose contents are copied.
 	///
+	/*
 	__HOST__ vector( const vector& src ) :
 		base_type(),
 		n(src.n),
@@ -231,6 +232,10 @@ public:
 		ecuda::copy( src.begin(), src.end(), begin() );
 		return *this;
 	}
+	 */
+	vector(const vector &src) = default;
+
+	vector &operator=(const vector &src) = default;
 
 	#ifdef ECUDA_CPP11_AVAILABLE
 	///
